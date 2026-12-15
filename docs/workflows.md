@@ -303,7 +303,7 @@ Liquidity is neutral-to-supportive, but the support is fiscal rather than plumbi
 
 Use this workflow to move from live squawks to newsletter/article discovery, graph expansion, progressive search, and synthesis.
 
-This is one of Outeredge’s strongest differentiators. It lets Claude combine current tape with a curated article/newsletter archive without opening everything in full detail. The correct pattern is staged retrieval: discover lightweight stubs, enrich selected IDs, then expand by graph or progressive search only when the user wants thematic depth.
+This is one of Outeredge’s strongest differentiators. It lets your agent combine current tape with a curated article/newsletter archive without opening everything in full detail. The correct pattern is staged retrieval: discover lightweight stubs, enrich selected IDs, then expand by graph or progressive search only when the user wants thematic depth.
 
 ### When to use this workflow
 

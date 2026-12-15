@@ -7,7 +7,7 @@ publish: true
 
 # Quickstart
 
-Use this page to understand Outeredge, install it, and start the first session. Skills are invoked as slash commands; the canonical entry point is `/outeredge`.
+Find out what Outeredge covers, connect your client, and run your first session. The workflow skill is optional.
 
 ## What is Outeredge?
 
@@ -17,7 +17,7 @@ Most market assistants fail in one of two ways: they either answer from stale pr
 
 ### The four data domains
 
-All four are served by one MCP server, `mercury`, at `https://mcp.outeredge.sh/mcp`.
+All four are served by one MCP endpoint, `https://mcp.outeredge.sh/mcp`. Your account determines which tools you can use.
 
 | Domain | What it covers |
 |---|---|
@@ -39,7 +39,7 @@ A strong Outeredge answer is not a list of tool calls. It reads like a desk note
 
 ### Skill invocation
 
-Skills are invoked as slash commands. Start a session with:
+Load the Outeredge skill using your client’s skill picker or command. On clients that expose it as `/outeredge`, start a session with:
 
 ```text
 /outeredge
@@ -62,7 +62,7 @@ Then ask your market question, or include the intent in the same command:
 
 ### Next
 
-Continue below with the Claude Desktop or Claude Code install flow, then run the first-session examples.
+Connect using the guide below, then try the first-session examples.
 
 ## Install
 

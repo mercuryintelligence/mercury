@@ -1,10 +1,10 @@
 # Outeredge Advanced Workflows
 
-These workflows are intended for environments that ship only `outeredge` rather than every specialized skill. Use them as modes, not rigid templates: fetch the first layer, state the key tension, then let the user steer depth.
+Use these as flexible workflows with the tools available in your connected client: fetch the first layer, state the key tension, then let the user steer depth.
 
 ## 1. Morning Brief
 
-Purpose: give a fast but institutionally useful daily setup.
+Purpose: build a concise daily market briefing.
 
 Sequence:
 1. `get_economic_events(time_range="today", importance=["high"])` — calendar risk first.

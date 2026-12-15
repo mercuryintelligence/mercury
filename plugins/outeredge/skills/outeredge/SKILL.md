@@ -1,6 +1,6 @@
 ---
 name: outeredge
-description: Outeredge Platform onboarding and workflow hub. Use this at the start of every Outeredge session, when Outeredge MCP servers are connected, when the user asks what market/news/econ/liquidity tools are available, or whenever they ask for market analysis, morning briefs, instrument deep dives, rates/STIR, liquidity/plumbing, news, newsletters, research, or cross-domain market studies. This is the canonical single skill for Claude Desktop and minimal installs; it contains routing for all Outeredge workflows.
+description: Route market, economic calendar, public finance, and news or newsletter research through the Outeredge tools available to the connected client.
 ---
 
 # Outeredge Platform — Session Onboarding & Workflow Hub

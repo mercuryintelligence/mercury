@@ -18,7 +18,7 @@ Use this page when your client cannot see Outeredge tools or the server does not
 1. Confirm one Outeredge server points at `https://mcp.outeredge.sh/mcp` (`claude mcp list` in Claude Code, `codex mcp list` in Codex, **Settings → Connectors** in Claude Desktop).
 2. Restart the client after changing MCP config.
 3. Confirm you are signed in: in Claude Code run `/mcp` and check the Outeredge server; in Claude Desktop the connector shows as connected.
-4. Run the relevant health check tool.
+4. If your account exposes a health check tool for that service, run it.
 
 ### Common causes
 
@@ -43,7 +43,7 @@ For a supported OAuth connection, your client opens the Outeredge sign-in in the
 ### Fixes
 
 - Claude Code: run `/mcp`, select the Outeredge server, and choose **Authenticate** (or **Re-authenticate**).
-- Codex: run `codex mcp login mercury`.
+- Codex: check that `codex mcp list` shows `outeredge`. For the documented PAT setup, make sure `OUTEREDGE_PAT` is available to the Codex process and the token has not expired or been revoked. Packaged OAuth is not yet qualified.
 - Claude Code: if sign-in never returns to the terminal, close other apps that might hold local ports (for example a second sign-in in progress), then retry.
 - Claude Code: if you added the server by hand and sign-in keeps failing, remove it and install the Outeredge plugin instead (`/plugin install outeredge@outeredge`).
 - Claude Desktop: open **Settings → Connectors**, disconnect Outeredge, and connect again.
@@ -53,7 +53,7 @@ For a supported OAuth connection, your client opens the Outeredge sign-in in the
 
 ## Claude Desktop connector troubleshooting
 
-Claude Desktop connects to Outeredge as a custom connector at `https://mcp.outeredge.sh/mcp`.
+Claude Desktop uses a remote custom connector. Outeredge’s hosted Claude connection is still being verified; the product’s connector menu alone does not establish access.
 
 ### Connector does not connect
 
@@ -66,9 +66,7 @@ Claude Desktop connects to Outeredge as a custom connector at `https://mcp.outer
 - Restart Claude Desktop.
 - Confirm the connector is enabled for the chat (the tools menu in the message box).
 
-### Best practice
-
-Ship only `outeredge` as the Desktop skill. It contains workflow routing for the specialized Outeredge workflows.
+The workflow skill is optional and does not grant access to data.
 
 ## Stale or missing data
 
