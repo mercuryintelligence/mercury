@@ -19,16 +19,16 @@ for root, dirs, names in os.walk(src):
         files.append(os.path.join(root, n))
 files.sort()
 
-# Deterministic zip: fixed epoch date, sorted entries, DEFLATE, no external attrs, no extras.
-with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+# Deterministic zip: fixed epoch date, sorted entries, STORE (no zlib dependency), no external attrs, no extras.
+with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_STORED) as z:
     for f in files:
         # arcname strips the "skills/" prefix, keeping "outeredge/..." as the top-level dir.
         arcname = os.path.relpath(f, os.path.dirname(src))
         info = zipfile.ZipInfo(filename=arcname, date_time=(1980, 1, 1, 0, 0, 0))
-        info.compress_type = zipfile.ZIP_DEFLATED
+        info.compress_type = zipfile.ZIP_STORED
         info.external_attr = 0o644 << 16
         with open(f, "rb") as fh:
-            z.writestr(info, fh.read(), compress_type=zipfile.ZIP_DEFLATED)
+            z.writestr(info, fh.read(), compress_type=zipfile.ZIP_STORED)
 
 size = os.path.getsize(out)
 sha = hashlib.sha256(open(out, "rb").read()).hexdigest()
