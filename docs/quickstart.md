@@ -11,7 +11,7 @@ Use this page to understand Outeredge, install it, and start the first session. 
 
 ## What is Outeredge?
 
-Outeredge is a market-intelligence layer for Claude. It connects live MCP servers so Claude can pull market, macro, liquidity, and news/research data while answering a user’s question.
+Outeredge connects your agents to market data, economic calendars, public finance data, and news and newsletter research through MCP.
 
 Most market assistants fail in one of two ways: they either answer from stale prior knowledge, or they dump raw tool output without forming a view. Outeredge is designed around a different pattern: fetch the right layer of live data, interpret it in market structure terms, and decide what additional layer is worth pulling.
 

@@ -11,7 +11,7 @@ Use this page when Outeredge tools are missing, sign-in fails, the Claude Deskto
 
 ## MCP connection issues
 
-Use this page when Claude cannot see Outeredge tools or the server does not respond.
+Use this page when your client cannot see Outeredge tools or the server does not respond.
 
 ### Checks
 

@@ -7,7 +7,7 @@ publish: true
 
 # Outeredge Docs
 
-Outeredge connects Claude to institutional market data, economic calendars, public-finance liquidity data, and news/newsletter intelligence through MCP.
+Outeredge connects your agents to market data, economic calendars, public finance data, and news and newsletter research through MCP.
 
 These docs are intentionally compact: fewer pages, more substance per page. Start with setup, then use the workflow guide when you know the market question, the tool reference when you need exact tool names/parameters, and the concepts guide when you need to interpret returned market structure.
 
