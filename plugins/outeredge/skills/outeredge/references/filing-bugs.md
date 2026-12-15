@@ -1,9 +1,9 @@
 ---
 name: filing-bugs
-description: Help users file bug reports for Mercury. TRIGGER when the user reports a bug, discovers an error, finds unexpected behavior, or says things like "this is broken", "there's a bug", "it doesn't work", "I found an issue", or describes any problem. Also trigger proactively when you observe failures or unexpected behavior in your own work.
+description: Help users file bug reports for Outeredge. TRIGGER when the user reports a bug, discovers an error, finds unexpected behavior, or says things like "this is broken", "there's a bug", "it doesn't work", "I found an issue", or describes any problem. Also trigger proactively when you observe failures or unexpected behavior in your own work.
 ---
 
-# Filing Bugs for Mercury
+# Filing Bugs for Outeredge
 
 When something isn't working, help the user report it so it can be fixed.
 
@@ -53,7 +53,7 @@ If the user doesn't have a GitHub account, produce a clean bug report they can c
 
 ---
 
-**Bug Report — Mercury**
+**Bug Report — Outeredge**
 
 **What happened:**
 [observed behavior]
@@ -76,7 +76,7 @@ If the user doesn't have a GitHub account, produce a clean bug report they can c
 
 ---
 
-Tell the user they can send this to the Mercury support contact or paste it into any feedback channel they have access to.
+Tell the user they can send this to the Outeredge support contact or paste it into any feedback channel they have access to.
 
 ## Severity guide
 

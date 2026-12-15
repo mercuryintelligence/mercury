@@ -1,6 +1,6 @@
-# Mercury Advanced Workflows
+# Outeredge Advanced Workflows
 
-These workflows are intended for environments that ship only `using-mercury` rather than every specialized skill. Use them as modes, not rigid templates: fetch the first layer, state the key tension, then let the user steer depth.
+These workflows are intended for environments that ship only `outeredge` rather than every specialized skill. Use them as modes, not rigid templates: fetch the first layer, state the key tension, then let the user steer depth.
 
 ## 1. Morning Brief
 

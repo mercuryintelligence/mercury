@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "outeredge": {
+      "httpUrl": "https://mcp.outeredge.sh/mcp",
+      "headers": {
+        "Authorization": "Bearer ${OUTEREDGE_PAT}"
+      }
+    }
+  }
+}

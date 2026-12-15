@@ -1,102 +1,101 @@
-# Mercury
+<!-- BEGIN: OUTEREDGE-CONNECTION-GUIDE -->
 
-Connects your AI client to the [Mercury Platform](https://mercuryintelligence.net). Mercury is one MCP
-server at `https://mcp.mercuryintelligence.net/mcp`. It serves market data, Darth Feedor news and
-research, the economic calendar and public finance, and you sign in to it with your Mercury account
-over OAuth. There is no API key to copy or store: your client runs the sign-in and keeps the session
-itself.
+# Connect a client
 
-Any MCP client that supports OAuth can connect to that address. This repository is also a plugin
-marketplace: the `mercury` plugin bundles the Mercury server with the Using Mercury skill, so one
-install sets up both.
+Add Outeredge to your client at `https://mcp.outeredge.sh/mcp`. Your Outeredge account controls which services and tools you can use. Installing a plugin or skill does not grant access.
 
----
+## Claude
+
+For Claude Desktop, claude.ai, and Cowork, open **Customize → Connectors → + → Add custom connector**. Name it **Outeredge**, enter the MCP URL above, and connect with your approved Outeredge account if your workspace has a configured Outeredge OAuth client. Hosted Claude is pending an end-to-end Outeredge check. A managed Claude workspace may require an administrator to add the connector first. Use the remote connector, not Claude Desktop’s local MCP config file.
+
+For an optional workflow skill, upload the Outeredge skill ZIP from [GitHub Releases](https://github.com/mercuryintelligence/mercury/releases) once it is published. You can connect without the skill.
+
+[Claude’s connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) · [Claude’s skill guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
+## Plugins
+
+Plugins bundle the same Outeredge workflow skill for Claude Code and Codex. Both catalog and package IDs are `outeredge`.
 
 ## Claude Code
 
-In Claude Code, add the marketplace and install the plugin:
+In Claude Code:
 
 ```text
-/plugin marketplace add mercuryintelligence/mercury
-/plugin install mercury@mercury
+/plugin install outeredge --marketplace mercuryintelligence/mercury
 ```
 
-Then run `/mcp`, select the Mercury server and choose **Authenticate**. Your browser opens the
-Mercury sign-in, and Claude Code keeps the session from then on. The Using Mercury skill is available
-as `/mercury:using-mercury`.
+On earlier Claude Code versions, add the marketplace with `/plugin marketplace add mercuryintelligence/mercury`, then run `/plugin install outeredge@outeredge`.
 
-From a terminal, the same install is `claude plugin marketplace add mercuryintelligence/mercury`
-followed by `claude plugin install mercury@mercury`. To update, run
-`claude plugin marketplace update mercury` and `claude plugin update mercury@mercury`; to remove it,
-run `claude plugin uninstall mercury@mercury`.
+Open `/mcp`, select **outeredge**, and authenticate with your approved Outeredge account. The plugin also installs the Outeredge workflow skill. To use MCP without the skill, use the manual connection example below instead of the plugin.
 
-If you used the old four-server setup, remove those entries once the plugin is installed:
-`claude mcp remove mercury-market-data`, and the same for `mercury-darth-feedor`,
-`mercury-econ-data` and `mercury-pubfinance`.
-
----
+[Claude Code’s marketplace guide](https://code.claude.com/docs/en/plugins/create-marketplace) · [Claude Code’s MCP guide](https://code.claude.com/docs/en/mcp)
 
 ## Codex
 
-Add the marketplace and install the plugin from a terminal:
+From a terminal:
 
-```bash
+```sh
 codex plugin marketplace add mercuryintelligence/mercury
-codex plugin add mercury@mercury
+codex plugin add outeredge@outeredge
 ```
 
-You can also run `/plugins` inside Codex and install **mercury** from the Mercury marketplace. Sign
-in with `codex mcp login mercury`, then start a new Codex session so the server and the Using
-Mercury skill load.
+The marketplace bundles the Outeredge workflow skill and points Codex at the Outeredge MCP endpoint. Packaged OAuth sign-in has not yet been qualified. For MCP without the plugin, configure a PAT instead: set `OUTEREDGE_PAT` in the Codex process environment and add this to your Codex `config.toml`:
 
----
+```toml
+[mcp_servers.outeredge]
+url = "https://mcp.outeredge.sh/mcp"
+bearer_token_env_var = "OUTEREDGE_PAT"
+```
 
-## Claude Desktop and claude.ai
+Use either the plugin or the manual connection, not both.
 
-1. Open **Settings → Connectors** and choose **Add custom connector**.
-2. Name it **Mercury** and paste `https://mcp.mercuryintelligence.net/mcp`.
-3. Click **Connect** and sign in with your Mercury account.
-4. Add the skill: upload `skills/using-mercury.skill` from this repository under
-   **Settings → Capabilities → Skills**.
+[Codex’s MCP guide](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
 
-Claude handles the sign-in and stores the session.
+## ChatGPT
 
----
+Outeredge’s hosted ChatGPT connection is being verified. Setup in Codex is separate and does not add Outeredge to a normal ChatGPT conversation. Use a client above for now.
+
+[OpenAI’s custom MCP guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
 
 ## Other MCP clients
 
-Add `https://mcp.mercuryintelligence.net/mcp` as a remote (streamable HTTP) server and sign in when
-the client asks.
+Use a client that supports **remote Streamable HTTP** and an `Authorization: Bearer` header. Create a scoped personal access token (PAT) in your Outeredge account and store it in the client’s secrets store or a supported environment variable. Do not put the token in a committed config file.
 
----
+Example `.mcp.json` for clients using this format:
 
-## Using Mercury skill
-
-### `using-mercury` — Session Onboarding + Workflow Hub *(load at session start)*
-
-Maps the Mercury tools, explains when to use each, and includes an internal workflow router for Morning Brief, Market Scan, Instrument Deep Dive, Rates/STIR, PubFinance, News/Newsletter Research, and cross-domain `run_analysis` work. The plugins install it for Claude Code and Codex; Claude Desktop and claude.ai use the packaged `skills/using-mercury.skill`.
-
-It also includes reference files:
-
-- `references/advanced-workflows.md`
-- `references/newsletter-research-workflows.md`
-- `references/tool-selection-cheatsheet.md`
-
-**Tools:** all Mercury tools · **Trigger:** session start, "what can you do", "what tools do you have"
-
----
-
-## Repository layout
-
+```json
+{
+  "mcpServers": {
+    "outeredge": {
+      "type": "http",
+      "url": "https://mcp.outeredge.sh/mcp",
+      "headers": {
+        "Authorization": "Bearer ${OUTEREDGE_PAT}"
+      }
+    }
+  }
+}
 ```
-.claude-plugin/marketplace.json     # Claude Code marketplace
-.agents/plugins/marketplace.json    # Codex marketplace
-plugins/mercury/
-├── .claude-plugin/plugin.json      # Claude Code plugin manifest
-├── .mcp.json                       # Claude Code: the Mercury server
-├── plugin.json                     # Codex (Agent Plugins) manifest
-├── mcp.json                        # Codex: the Mercury server
-└── skills/using-mercury/           # Using Mercury skill, shared by both plugins
-skills/using-mercury.skill          # Packaged skill for Claude Desktop and claude.ai
-scripts/build-skill.sh              # Rebuilds the packaged skill from plugins/mercury/skills/
-```
+
+The filename, transport key, and variable syntax vary. See the [config examples in the demo repository](https://github.com/mercuryintelligence/mercury/tree/main/examples/mcp) and your client’s docs. OAuth is not interchangeable across clients: use it only where a client is registered and tested.
+
+## Check the connection
+
+If you have Market Data access, ask your client to use Outeredge to fetch three completed hourly candles for an active ZN futures contract, with the contract code and timestamps in UTC. Check that the client used an Outeredge tool. If the server connects but the tool is missing, check that the signed-in account or token has the required access.
+
+[Troubleshooting](https://docs.outeredge.sh/docs/platform-troubleshooting)
+
+<!-- END: OUTEREDGE-CONNECTION-GUIDE -->
+
+## About this repository
+
+The Outeredge plugin adds the remote server and a workflow skill for market data,
+economic data, public finance, and Darth Feedor. The skill packages research
+workflows and tool selection guidance; it carries no account credentials.
+
+- `plugins/outeredge/`: Claude Code and Codex manifests and the canonical skill.
+- `skills/outeredge.zip`: optional uploadable skill archive, rebuilt with `scripts/build-skill.sh`.
+- `examples/mcp/`: configuration samples for other MCP clients.
+- `docs/connect-a-client.md`: source for the connection guide above. Run
+  `python3 scripts/sync-connection-guide.py` after editing it.
+- [Release process](RELEASING.md) · [Changelog](CHANGELOG.md) · [Report a bug](https://github.com/mercuryintelligence/mercury/issues/new)

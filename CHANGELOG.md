@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Launch fresh Outeredge marketplace and plugin identities, a shared connection guide, and remote MCP examples.
+
 ### Added
 
 - **Migrate mercury-econ-data to streamable HTTP transport** ([cadb39a](https://github.com/mercuryintelligence/terminalbeta/commit/cadb39a3de41fd440f55a2aaa164d9af909c4f8c)) — 2026-03-06 00:15

@@ -1,17 +1,17 @@
 ---
-title: Mercury Concepts
-description: Market-structure and liquidity concepts used by Mercury workflows.
+title: Outeredge Concepts
+description: Market-structure and liquidity concepts used by Outeredge workflows.
 nav_order: 5
 publish: true
 ---
 
-# Mercury Concepts
+# Outeredge Concepts
 
-Use this guide to interpret the domain language that Mercury tools return. It is not a textbook; it explains the concepts needed to use the workflows correctly.
+Use this guide to interpret the domain language that Outeredge tools return. It is not a textbook; it explains the concepts needed to use the workflows correctly.
 
 ## Auction Market Theory
 
-Mercury uses AMT/Market Profile outputs to describe whether price is being accepted, rejected, or rotating around value.
+Outeredge uses AMT/Market Profile outputs to describe whether price is being accepted, rejected, or rotating around value.
 
 ### Key terms
 
@@ -35,7 +35,7 @@ Start with `get_amt_snapshot(symbol="...")` after `get_symbol_detail`. If price 
 
 ## Volatility regime
 
-Mercury volatility tools help distinguish quiet balance from active trend, disorderly expansion, and regime-transition risk.
+Outeredge volatility tools help distinguish quiet balance from active trend, disorderly expansion, and regime-transition risk.
 
 ### Key outputs
 
@@ -84,7 +84,7 @@ Start with `get_market_snapshot()` or `get_lci_summary()`. Then drill into the p
 
 ## Curve and STIR
 
-Mercury separates Treasury futures curve structure from short-term interest-rate pricing.
+Outeredge separates Treasury futures curve structure from short-term interest-rate pricing.
 
 ### Curve tools
 

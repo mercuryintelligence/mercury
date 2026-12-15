@@ -1,23 +1,23 @@
 ---
-title: Mercury Troubleshooting
+title: Outeredge Troubleshooting
 description: Fix MCP connection, sign-in, Desktop connector, and stale-data issues.
 nav_order: 6
 publish: true
 ---
 
-# Mercury Troubleshooting
+# Outeredge Troubleshooting
 
-Use this page when Mercury tools are missing, sign-in fails, the Claude Desktop connector does not connect, or data appears stale.
+Use this page when Outeredge tools are missing, sign-in fails, the Claude Desktop connector does not connect, or data appears stale.
 
 ## MCP connection issues
 
-Use this page when Claude cannot see Mercury tools or the server does not respond.
+Use this page when Claude cannot see Outeredge tools or the server does not respond.
 
 ### Checks
 
-1. Confirm one Mercury server points at `https://mcp.mercuryintelligence.net/mcp` (`claude mcp list` in Claude Code, `codex mcp list` in Codex, **Settings → Connectors** in Claude Desktop).
+1. Confirm one Outeredge server points at `https://mcp.outeredge.sh/mcp` (`claude mcp list` in Claude Code, `codex mcp list` in Codex, **Settings → Connectors** in Claude Desktop).
 2. Restart the client after changing MCP config.
-3. Confirm you are signed in: in Claude Code run `/mcp` and check the Mercury server; in Claude Desktop the connector shows as connected.
+3. Confirm you are signed in: in Claude Code run `/mcp` and check the Outeredge server; in Claude Desktop the connector shows as connected.
 4. Run the relevant health check tool.
 
 ### Common causes
@@ -25,7 +25,6 @@ Use this page when Claude cannot see Mercury tools or the server does not respon
 - Client was not restarted after install.
 - Sign-in not completed, or the session expired.
 - Project/user scope mismatch in Claude Code.
-- Servers from the old four-server setup (`mercury-market-data`, `mercury-darth-feedor`, `mercury-econ-data`, `mercury-pubfinance`) are still configured. Remove them with `claude mcp remove <name>`.
 
 ### Related
 
@@ -33,7 +32,7 @@ Use this page when Claude cannot see Mercury tools or the server does not respon
 
 ## Sign-in issues
 
-Mercury uses OAuth. Your client opens the Mercury sign-in in the browser and stores the session itself; there is no API key to enter.
+For a supported OAuth connection, your client opens the Outeredge sign-in in the browser. For other clients, follow the PAT example in [Connect a client](connect-a-client.md).
 
 ### Symptoms
 
@@ -43,23 +42,23 @@ Mercury uses OAuth. Your client opens the Mercury sign-in in the browser and sto
 
 ### Fixes
 
-- Claude Code: run `/mcp`, select the Mercury server, and choose **Authenticate** (or **Re-authenticate**).
+- Claude Code: run `/mcp`, select the Outeredge server, and choose **Authenticate** (or **Re-authenticate**).
 - Codex: run `codex mcp login mercury`.
 - Claude Code: if sign-in never returns to the terminal, close other apps that might hold local ports (for example a second sign-in in progress), then retry.
-- Claude Code: if you added the server by hand and sign-in keeps failing, remove it and install the Mercury plugin instead (`/plugin install mercury@mercury`).
-- Claude Desktop: open **Settings → Connectors**, disconnect Mercury, and connect again.
-- Confirm your Mercury account has access to Mercury data.
+- Claude Code: if you added the server by hand and sign-in keeps failing, remove it and install the Outeredge plugin instead (`/plugin install outeredge@outeredge`).
+- Claude Desktop: open **Settings → Connectors**, disconnect Outeredge, and connect again.
+- Confirm your Outeredge account has access to Outeredge data.
 
 > **Warning:** Never paste sign-in tokens into chat, docs, screenshots, or logs.
 
 ## Claude Desktop connector troubleshooting
 
-Claude Desktop connects to Mercury as a custom connector at `https://mcp.mercuryintelligence.net/mcp`.
+Claude Desktop connects to Outeredge as a custom connector at `https://mcp.outeredge.sh/mcp`.
 
 ### Connector does not connect
 
 - Confirm Claude Desktop is up to date.
-- Check the address is exactly `https://mcp.mercuryintelligence.net/mcp`.
+- Check the address is exactly `https://mcp.outeredge.sh/mcp`.
 - Remove the connector and add it again, then complete the browser sign-in.
 
 ### Tools do not appear
@@ -69,11 +68,11 @@ Claude Desktop connects to Mercury as a custom connector at `https://mcp.mercury
 
 ### Best practice
 
-Ship only `using-mercury` as the Desktop skill. It contains workflow routing for the specialized Mercury workflows.
+Ship only `outeredge` as the Desktop skill. It contains workflow routing for the specialized Outeredge workflows.
 
 ## Stale or missing data
 
-Mercury analysis should always be based on fresh tool calls. If data looks stale or unavailable, check freshness before interpreting the result.
+Outeredge analysis should always be based on fresh tool calls. If data looks stale or unavailable, check freshness before interpreting the result.
 
 ### Checks
 

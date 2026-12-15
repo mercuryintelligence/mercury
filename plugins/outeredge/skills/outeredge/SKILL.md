@@ -1,13 +1,11 @@
 ---
-name: using-mercury
-description: Mercury Platform onboarding and workflow hub. Use this at the start of every Mercury session, when Mercury MCP servers are connected, when the user asks what market/news/econ/liquidity tools are available, or whenever they ask for market analysis, morning briefs, instrument deep dives, rates/STIR, liquidity/plumbing, news, newsletters, research, or cross-domain market studies. This is the canonical single skill for Claude Desktop and minimal installs; it contains routing for all Mercury workflows.
-allowed-tools: mcp__mercury-market-data__*, mcp__mercury-econ-data__*, mcp__mercury-darth-feedor__*, mcp__mercury-pubfinance__*, AskUserQuestion
-priority: high
+name: outeredge
+description: Outeredge Platform onboarding and workflow hub. Use this at the start of every Outeredge session, when Outeredge MCP servers are connected, when the user asks what market/news/econ/liquidity tools are available, or whenever they ask for market analysis, morning briefs, instrument deep dives, rates/STIR, liquidity/plumbing, news, newsletters, research, or cross-domain market studies. This is the canonical single skill for Claude Desktop and minimal installs; it contains routing for all Outeredge workflows.
 ---
 
-# Mercury Platform — Session Onboarding & Workflow Hub
+# Outeredge Platform — Session Onboarding & Workflow Hub
 
-Mercury is a four-server market intelligence platform:
+Outeredge is one MCP server with four service areas:
 
 1. **Market Data** — futures prices, regimes, AMT, volatility, texture, correlations, curve/STIR, candles, futures options, `run_analysis`.
 2. **Econ Data** — economic calendar, released actuals/forecasts, BLS/BEA history, data quality.
@@ -18,7 +16,7 @@ Always fetch fresh data. Treat all prior market data in the conversation as stal
 
 At session start ask:
 
-> Welcome to Mercury. Morning brief, quick scan, or something specific?
+> Welcome to Outeredge. Morning brief, quick scan, or something specific?
 
 ---
 
@@ -31,7 +29,7 @@ Write like a senior cross-asset strategist talking to a peer.
 - Use numbers when tools return them: returns, percentiles, vol regimes, prices, dates, LCI values, rate changes.
 - Connect the dots explicitly: regime → price/vol → auction/structure → liquidity/plumbing → news/research.
 - Be iterative. Give the top finding and next useful layer; let the user pull the thread.
-- Do not invent terminology that is not in Mercury outputs.
+- Do not invent terminology that is not in Outeredge outputs.
 - Avoid filler: “Great question”, “Sure”, “it seems”, giant unprompted dumps.
 
 Good cadence:
@@ -42,7 +40,7 @@ Good cadence:
 
 ## Critical Tool Truths
 
-Use these exact current tool names and parameter shapes.
+Discover the tools and schemas available to the signed-in user before each workflow. Treat the names below as workflow examples; prefer the live schema whenever they differ.
 
 ### Do not use obsolete names
 
@@ -59,7 +57,7 @@ For Darth Feedor tool signatures, parameter shapes, freshness and evidence seman
 
 ## Workflow Router
 
-Route by intent. These workflows replace the need for separate Desktop skills; specialized `mercury-*` skills are only Claude Code shortcuts.
+Route by intent. Use the connected Outeredge tool list and live capability guides; this skill is the same across hosts.
 
 | User intent | Workflow | Start with | Then layer |
 |---|---|---|---|
@@ -256,7 +254,7 @@ The Python code must assign final output to `result`.
 
 ## Tool Reference
 
-### Mercury Market Data
+### Outeredge Market Data
 
 | Tool | Use |
 |---|---|
@@ -272,10 +270,10 @@ The Python code must assign final output to `result`.
 | `get_stir_bundle` / `get_stir_snapshot` / `get_stir_matrix` | SOFR/STIR outrights, calendars, butterflies, EF spreads, SR3 matrix. |
 | `get_futures_options` | Futures options snapshot by symbol for event risk, vol, and positioning context. |
 | `get_candles` / `get_candles_symbols` | OHLCV bars and available symbols. |
-| `run_analysis` | Python execution across Mercury services for computed cross-domain studies. |
+| `run_analysis` | Python execution across Outeredge services for computed cross-domain studies. |
 | `health_check` | Server status. |
 
-### Mercury Econ Data
+### Outeredge Econ Data
 
 | Tool | Use |
 |---|---|
@@ -286,13 +284,13 @@ The Python code must assign final output to `result`.
 | `get_contract_migration_telemetry` | Internal diagnostics only. |
 | `health_check` | Server status. |
 
-### Mercury Darth Feedor
+### Outeredge Darth Feedor
 
 Feedor's tool inventory, current signatures, parameter shapes, freshness and evidence semantics, raw-squawk lexical search, and progressive retrieval sequences are served by the `get_capability_guide` MCP tool on the Feedor MCP server. Invoke it whenever you need the live contract; do not maintain a shadow list in this skill.
 
 Use Feedor when the question is about live squawks, curated newsletters, articles, thematic research across articles, or research PDFs. Route the workflow using §5 "News & Newsletter Research" above and `references/newsletter-research-workflows.md`; ask `get_capability_guide` for the exact tool names, parameters, and progressive sequences.
 
-### Mercury PubFinance
+### Outeredge PubFinance
 
 | Tool | Use |
 |---|---|

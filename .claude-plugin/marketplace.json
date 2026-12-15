@@ -1,15 +1,15 @@
 {
-  "name": "mercury",
+  "name": "outeredge",
   "owner": {
-    "name": "Mercury Intelligence",
-    "url": "https://mercuryintelligence.net"
+    "name": "Outeredge",
+    "url": "https://outeredge.sh"
   },
-  "description": "Mercury Intelligence plugins for Claude Code",
+  "description": "Outeredge plugins for Claude Code",
   "plugins": [
     {
-      "name": "mercury",
-      "source": "./plugins/mercury",
-      "description": "Mercury market intelligence: the Mercury MCP server (OAuth sign-in) and the Using Mercury skill"
+      "name": "outeredge",
+      "source": "./plugins/outeredge",
+      "description": "Outeredge market intelligence: the Outeredge MCP server (OAuth sign-in) and the Outeredge skill"
     }
   ]
 }

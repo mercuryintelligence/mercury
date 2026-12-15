@@ -1,6 +1,6 @@
 # Releasing
 
-Release contract for `mercuryintelligence/mercury` (the Mercury plugin for Claude Code and Codex). Canon lives in
+Release contract for `mercuryintelligence/mercury` (the Outeredge plugin for Claude Code and Codex). Canon lives in
 the platform repo (operations release-lifecycle doc). Procedure: `.agents/skills/releasing-plugin-notes/SKILL.md`.
 
 ## Release mode
@@ -13,15 +13,14 @@ A person tags and publishes a GitHub Release by hand with `gh release create` (s
 
 ## Tag policy
 
-Tags are `vX.Y.Z`, versioned independently of other Mercury repos (skill, "Independent versioning"). Evidenced in
+Tags are `vX.Y.Z`, versioned independently of other Outeredge repos (skill, "Independent versioning"). Evidenced in
 `.github/workflows/ci.yml`: the Claude and Codex plugin versions must be equal (line 90). Anything further
 (tag-to-version equality, which commit is tagged, frozen lines) is not enforced by CI and is not stated here.
 
 ## Artifacts
 
-Evidenced in `.github/workflows/ci.yml`: the packaged skill `skills/using-mercury.skill` must match a rebuild by
-`scripts/build-skill.sh` (lines 108-112), and the plugin must include the `using-mercury` skill (line 105). No other
-built artifact is evidenced.
+Evidenced in `.github/workflows/ci.yml`: the packaged skill `skills/outeredge.zip` must match a rebuild by
+`scripts/build-skill.sh` , and the plugin must include the `outeredge` skill. Attach `skills/outeredge.zip` and its `SHA256SUMS` to the operator-cut GitHub Release.
 
 ## Docs bundle
 

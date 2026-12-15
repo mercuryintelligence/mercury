@@ -1,13 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "mercury",
+  "name": "outeredge",
   "version": "2.0.0",
-  "description": "Mercury market intelligence: the Mercury MCP server (OAuth sign-in) and the Using Mercury skill",
+  "description": "Outeredge market intelligence: the Outeredge MCP server (OAuth sign-in) and the Outeredge skill",
   "author": {
-    "name": "Mercury Intelligence",
-    "url": "https://mercuryintelligence.net"
+    "name": "Outeredge",
+    "url": "https://outeredge.sh"
   },
-  "homepage": "https://mercuryintelligence.net",
+  "homepage": "https://outeredge.sh",
   "repository": "https://github.com/mercuryintelligence/mercury",
   "license": "MIT",
   "keywords": [

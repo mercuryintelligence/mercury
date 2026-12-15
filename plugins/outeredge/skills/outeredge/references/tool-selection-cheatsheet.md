@@ -1,4 +1,4 @@
-# Mercury Tool Selection Cheatsheet
+# Outeredge Tool Selection Cheatsheet
 
 | Question | Start with | Then use |
 |---|---|---|

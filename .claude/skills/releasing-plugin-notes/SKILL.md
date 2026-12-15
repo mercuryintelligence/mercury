@@ -1,27 +1,27 @@
 ---
 name: releasing-plugin-notes
 description: >
-  Cut a release of the Mercury plugin in this repo (mercuryintelligence/mercury): render the
+  Cut a release of the Outeredge plugin in this repo (mercuryintelligence/mercury): render the
   GitHub Release body from the merged platform corpus note
   (release-notes/plugins/<id>.md). The platform bot announces the note on Discord. Not the generic npm
   releasing skill. TRIGGER when the user says to release, cut a
   release, publish a version, announce an update, or points at an upstream
-  Mercury change set (for example a darth-feedor release) and asks to turn it
-  into a Mercury Platform release. The skill fixes how the body is rendered,
+  Outeredge change set (for example a darth-feedor release) and asks to turn it
+  into a Outeredge Platform release. The skill fixes how the body is rendered,
   the no-closed-source disclosure rules, and the independent versioning rule.
   It does NOT decide what to release — the user points at the source material.
 ---
 
-# Releasing the Mercury plugin from a corpus note (mercuryintelligence/mercury)
+# Releasing the Outeredge plugin from a corpus note (mercuryintelligence/mercury)
 
-This repo publishes the user-facing Mercury Platform: the `mercury`
-plugin for Claude Code and Codex, the packaged Using Mercury skill, and the public docs in
+This repo publishes the user-facing Outeredge Platform: the `outeredge`
+plugin for Claude Code and Codex, the packaged Outeredge skill, and the public docs in
 `docs/`. Releases cut here are what users and beta testers see.
 
 ## What the agent is and is not responsible for
 
 - **The user points at the source material** — typically a release or change
-  set from an upstream Mercury repository (for example darth-feedor), or a
+  set from an upstream Outeredge repository (for example darth-feedor), or a
   list of changes they want surfaced. Read it, understand what changed from a
   *user's* perspective, and nothing more.
 - **The corpus note is the only authored text.** The user-facing note lives in
@@ -45,9 +45,9 @@ plugin for Claude Code and Codex, the packaged Using Mercury skill, and the publ
    into a dated `## [x.y.z] - YYYY-MM-DD` section. Keep the keep-a-changelog
    shape already used in this file.
 3. **Bump the plugin `version`** to match in both
-   `plugins/mercury/.claude-plugin/plugin.json` and `plugins/mercury/plugin.json`
+   `plugins/outeredge/.claude-plugin/plugin.json` and `plugins/outeredge/plugin.json`
    (CI requires them equal). Installed plugins stay on their version until it
-   changes. If the skill changed, rebuild `skills/using-mercury.skill` with
+   changes. If the skill changed, rebuild `skills/outeredge.zip` with
    `scripts/build-skill.sh` (CI checks it matches the source).
 4. **Open and merge** the version/changelog change on a branch, or fold it
    into the release PR, per repo convention. The release tag must point at the
@@ -59,7 +59,8 @@ plugin for Claude Code and Codex, the packaged Using Mercury skill, and the publ
    and public links blocks. Show the operator the rendered body and get
    approval before publishing.
 6. **Create the Git tag and GitHub Release** on `main`:
-   `gh release create vX.Y.Z --title "$(scripts/render-release-body.sh --title <note.md>)" --notes-file RELEASE_BODY.md`
+   Build and verify the artifact checksums first: `(cd skills && sha256sum outeredge.zip) > SHA256SUMS`.
+   `gh release create vX.Y.Z skills/outeredge.zip SHA256SUMS --title "$(scripts/render-release-body.sh --title <note.md>)" --notes-file RELEASE_BODY.md`
 7. **Do not announce from this repo.** Publishing the GitHub Release posts
    nothing to Discord, and the release needs no draft step here because no
    workflow in this repo announces on publish. The Discord post of the plugins
@@ -71,11 +72,11 @@ plugin for Claude Code and Codex, the packaged Using Mercury skill, and the publ
 
 ## Independent versioning — never mirror
 
-Each Mercury repository versions independently. This repo does NOT mirror
+Each Outeredge repository versions independently. This repo does NOT mirror
 the version of darth-feedor or any other upstream repo. A release here
 that surfaces upstream work carries **this repo's own next version**.
 
-- Current published version: read `plugins/mercury/.claude-plugin/plugin.json`.
+- Current published version: read `plugins/outeredge/.claude-plugin/plugin.json`.
 - Patch bump (default): bug fixes, doc updates, plugin fixes.
 - Minor bump: new user-visible capability or a notable platform step.
 - Major bump: breaking install/usage change.
@@ -86,15 +87,7 @@ release.
 
 ## The release body is a rendering
 
-The body is the note prose, then a fixed `## How to get it` block (Claude Code
-install and update commands, Codex install and `codex mcp login mercury`,
-Claude Desktop/claude.ai custom connector (the skill for these clients is coming), and removal of the older
-four separate servers), then `## Links` to the public docs site
-(platform-plugins, platform-clients, platform-skills) and
-https://mercuryintelligence.net. Both fixed blocks live in
-`scripts/render-release-body.sh`; change them there, with the check in
-`scripts/render-release-body.test.sh`. Note-relative `/docs/...` routes are
-rewritten to public docs URLs.
+The body is the note prose, then the canonical Connect a client link and public project links.
 
 Disclosure rules apply to the note (the platform validator enforces them at
 merge) and to anything you add here; keep them at least as strict:
@@ -111,8 +104,8 @@ merge) and to anything you add here; keep them at least as strict:
 - **User-visible behavior only.** If a user cannot observe or benefit from a
   change, it does not belong in the body. If it is observable, describe the
   observable behavior, not the mechanism.
-- **Public links only.** Links point to https://docs.mercuryintelligence.net
-  or https://mercuryintelligence.net. Verify every URL you
+- **Public links only.** Links point to https://docs.outeredgeintelligence.net
+  or https://outeredge.sh. Verify every URL you
   emit is reachable by the public.
 - **Accurate scope.** Only what the user pointed at and what is actually in
   the release. If a doc page describes a capability that did not change, do

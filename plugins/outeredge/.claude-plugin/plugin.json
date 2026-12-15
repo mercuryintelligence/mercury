@@ -1,0 +1,19 @@
+{
+  "name": "outeredge",
+  "version": "2.0.0",
+  "displayName": "Outeredge",
+  "description": "Outeredge market intelligence: the Outeredge MCP server (OAuth sign-in) and the Outeredge skill",
+  "author": {
+    "name": "Outeredge",
+    "url": "https://outeredge.sh"
+  },
+  "homepage": "https://outeredge.sh",
+  "repository": "https://github.com/mercuryintelligence/mercury",
+  "license": "MIT",
+  "keywords": [
+    "markets",
+    "finance",
+    "trading",
+    "mcp"
+  ]
+}

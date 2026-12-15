@@ -1,13 +1,13 @@
 ---
-title: Mercury Docs
-description: Mercury documentation landing page and navigation map.
+title: Outeredge Docs
+description: Outeredge documentation landing page and navigation map.
 nav_order: 1
 publish: true
 ---
 
-# Mercury Docs
+# Outeredge Docs
 
-Mercury connects Claude to institutional market data, economic calendars, public-finance liquidity data, and news/newsletter intelligence through MCP.
+Outeredge connects Claude to institutional market data, economic calendars, public-finance liquidity data, and news/newsletter intelligence through MCP.
 
 These docs are intentionally compact: fewer pages, more substance per page. Start with setup, then use the workflow guide when you know the market question, the tool reference when you need exact tool names/parameters, and the concepts guide when you need to interpret returned market structure.
 
@@ -15,7 +15,7 @@ These docs are intentionally compact: fewer pages, more substance per page. Star
 
 | Page | Use it for |
 |---|---|
-| [[quickstart|Quickstart]] | What Mercury is, how to install it, and how to invoke `/using-mercury`. |
+| [[quickstart|Quickstart]] | What Outeredge is, how to install it, and how to invoke `/outeredge`. |
 | [[workflows|Workflows]] | Morning brief, market scan, instrument deep dive, rates/STIR, liquidity, newsletter research. |
 | [[tool-reference|Tool reference]] | All MCP tools grouped by service, with source-backed descriptions, parameters, defaults, and guardrails. |
 | [[concepts|Concepts]] | AMT, volatility regime, LCI/liquidity pillars, curve/STIR, newsletter retrieval model. |
@@ -24,20 +24,20 @@ These docs are intentionally compact: fewer pages, more substance per page. Star
 ## Recommended first command
 
 ```text
-/using-mercury
+/outeredge
 ```
 
 You can include the task in the same invocation:
 
 ```text
-/using-mercury morning brief
-/using-mercury deep dive ZN
-/using-mercury what are newsletters saying about Treasury refunding?
+/outeredge morning brief
+/outeredge deep dive ZN
+/outeredge what are newsletters saying about Treasury refunding?
 ```
 
-## What Mercury is best at
+## What Outeredge is best at
 
-Mercury is strongest when the answer needs more than one layer of market context:
+Outeredge is strongest when the answer needs more than one layer of market context:
 
 1. **Regime** — what macro/market state are we in?
 2. **Price** — what is actually moving?

@@ -1,4 +1,4 @@
-# Mercury Newsletter and Research Workflows
+# Outeredge Newsletter and Research Workflows
 
 Darth Feedor is not just "latest headlines". It supports progressive retrieval over squawks, newsletters, articles, and research PDFs. Choose the retrieval mode by the user's time horizon and depth need — then ask the Feedor MCP server for the current tool contract before dispatching calls.
 

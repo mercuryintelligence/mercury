@@ -1,11 +1,11 @@
 ---
-title: Mercury Tool Reference
-description: Source-backed reference for all Mercury MCP tools, parameters, defaults, and guardrails.
+title: Outeredge Tool Reference
+description: Source-backed reference for all Outeredge MCP tools, parameters, defaults, and guardrails.
 nav_order: 4
 publish: true
 ---
 
-# Mercury Tool Reference
+# Outeredge Tool Reference
 
 This is the public, source-backed MCP tool reference. Tools are grouped by service. Use [[workflows]] for task routing; use this page for exact tool names, parameters, defaults, source descriptions, and guardrails.
 
@@ -13,20 +13,20 @@ This is the public, source-backed MCP tool reference. Tools are grouped by servi
 
 ## Source verification
 
-This reference is generated from live Pi MCP metadata and checked against Mercury source definitions. Current live/source counts: Market Data 21, Econ Data 6, Darth Feedor 12, PubFinance 20 — 59 tools total.
+This reference is generated from live Pi MCP metadata and checked against Outeredge source definitions. Current live/source counts: Market Data 21, Econ Data 6, Darth Feedor 12, PubFinance 20 — 59 tools total.
 
 ## Service map
 
 | Service | What it covers |
 |---|---|
-| Market Data | Market Data is Mercury’s price, structure, volatility, and cross-asset analysis service. It covers futures outrights, bundles by complex, AMT/Market Profile, volatility/texture, curve and STIR spreads, historical candles, options, correlations, market regime, and sandboxed cross-domain Python analysis. |
-| Econ Data | Econ Data is Mercury’s macro calendar and historical economic-data service. It covers scheduled releases with actual/forecast/previous values, BLS/BEA history, catalog discovery, event views, and data-quality diagnostics. |
-| Darth Feedor | Darth Feedor is Mercury’s live news, squawk, newsletter, article, graph-search, progressive topic search, archive search, synthesis, and research-doc service. |
-| PubFinance | PubFinance is Mercury’s public-finance and liquidity-plumbing service. It covers the Liquidity Composite Index, fiscal flows, Fed liquidity, reference rates, repo/RRP, Treasury operations, primary dealers, settlement fails, TIC, public debt, and data freshness. |
+| Market Data | Market Data is Outeredge’s price, structure, volatility, and cross-asset analysis service. It covers futures outrights, bundles by complex, AMT/Market Profile, volatility/texture, curve and STIR spreads, historical candles, options, correlations, market regime, and sandboxed cross-domain Python analysis. |
+| Econ Data | Econ Data is Outeredge’s macro calendar and historical economic-data service. It covers scheduled releases with actual/forecast/previous values, BLS/BEA history, catalog discovery, event views, and data-quality diagnostics. |
+| Darth Feedor | Darth Feedor is Outeredge’s live news, squawk, newsletter, article, graph-search, progressive topic search, archive search, synthesis, and research-doc service. |
+| PubFinance | PubFinance is Outeredge’s public-finance and liquidity-plumbing service. It covers the Liquidity Composite Index, fiscal flows, Fed liquidity, reference rates, repo/RRP, Treasury operations, primary dealers, settlement fails, TIC, public debt, and data freshness. |
 
 ## Market Data tools
 
-Market Data is Mercury’s price, structure, volatility, and cross-asset analysis service. It covers futures outrights, bundles by complex, AMT/Market Profile, volatility/texture, curve and STIR spreads, historical candles, options, correlations, market regime, and sandboxed cross-domain Python analysis.
+Market Data is Outeredge’s price, structure, volatility, and cross-asset analysis service. It covers futures outrights, bundles by complex, AMT/Market Profile, volatility/texture, curve and STIR spreads, historical candles, options, correlations, market regime, and sandboxed cross-domain Python analysis.
 
 ### Quick selection
 
@@ -590,7 +590,7 @@ Latest CPI surprise (most recent release)
 
 **When to use it**
 
-Use when the user wants to combine data from multiple Mercury services in a single computation: - Economic release × market reaction studies (CPI/NFP surprise vs ES 30-min return) - BLS time-series trend analysis (CPI trend over N months) - Cross-asset correlation or regime snapshots with computed statistics - Treasury/fiscal data (TGA, RRP, auctions) vs bond market moves - Any ad-hoc Python snippet that queries MercuryClient and returns a result
+Use when the user wants to combine data from multiple Outeredge services in a single computation: - Economic release × market reaction studies (CPI/NFP surprise vs ES 30-min return) - BLS time-series trend analysis (CPI trend over N months) - Cross-asset correlation or regime snapshots with computed statistics - Treasury/fiscal data (TGA, RRP, auctions) vs bond market moves - Any ad-hoc Python snippet that queries OuteredgeClient and returns a result
 
 **Returns**
 
@@ -614,7 +614,7 @@ Check the health status of the Market Data MCP server. Returns server status and
 
 ## Econ Data tools
 
-Econ Data is Mercury’s macro calendar and historical economic-data service. It covers scheduled releases with actual/forecast/previous values, BLS/BEA history, catalog discovery, event views, and data-quality diagnostics.
+Econ Data is Outeredge’s macro calendar and historical economic-data service. It covers scheduled releases with actual/forecast/previous values, BLS/BEA history, catalog discovery, event views, and data-quality diagnostics.
 
 ### Quick selection
 
@@ -720,7 +720,7 @@ Check the health status of the economic-data MCP server. Returns server status, 
 
 ## Darth Feedor tools
 
-Darth Feedor is Mercury’s live news, squawk, newsletter, article, graph-search, progressive topic search, archive search, synthesis, and research-doc service.
+Darth Feedor is Outeredge’s live news, squawk, newsletter, article, graph-search, progressive topic search, archive search, synthesis, and research-doc service.
 
 ### Quick selection
 
@@ -937,7 +937,7 @@ Get financial research documents (PDF-sourced).
 
 ## PubFinance tools
 
-PubFinance is Mercury’s public-finance and liquidity-plumbing service. It covers the Liquidity Composite Index, fiscal flows, Fed liquidity, reference rates, repo/RRP, Treasury operations, primary dealers, settlement fails, TIC, public debt, and data freshness.
+PubFinance is Outeredge’s public-finance and liquidity-plumbing service. It covers the Liquidity Composite Index, fiscal flows, Fed liquidity, reference rates, repo/RRP, Treasury operations, primary dealers, settlement fails, TIC, public debt, and data freshness.
 
 ### Quick selection
 

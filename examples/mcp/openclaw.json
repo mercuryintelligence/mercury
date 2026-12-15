@@ -1,0 +1,13 @@
+{
+  "mcp": {
+    "servers": {
+      "outeredge": {
+        "transport": "streamable-http",
+        "url": "https://mcp.outeredge.sh/mcp",
+        "headers": {
+          "Authorization": "Bearer ${OUTEREDGE_PAT}"
+        }
+      }
+    }
+  }
+}

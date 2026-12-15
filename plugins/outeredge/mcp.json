@@ -1,9 +1,9 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "mercury": {
+    "outeredge": {
       "type": "streamable-http",
-      "url": "https://mcp.mercuryintelligence.net/mcp"
+      "url": "https://mcp.outeredge.sh/mcp"
     }
   }
 }

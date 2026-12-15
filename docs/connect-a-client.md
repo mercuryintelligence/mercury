@@ -1,0 +1,84 @@
+# Connect a client
+
+Add Outeredge to your client at `https://mcp.outeredge.sh/mcp`. Your Outeredge account controls which services and tools you can use. Installing a plugin or skill does not grant access.
+
+## Claude
+
+For Claude Desktop, claude.ai, and Cowork, open **Customize → Connectors → + → Add custom connector**. Name it **Outeredge**, enter the MCP URL above, and connect with your approved Outeredge account if your workspace has a configured Outeredge OAuth client. Hosted Claude is pending an end-to-end Outeredge check. A managed Claude workspace may require an administrator to add the connector first. Use the remote connector, not Claude Desktop’s local MCP config file.
+
+For an optional workflow skill, upload the Outeredge skill ZIP from [GitHub Releases](https://github.com/mercuryintelligence/mercury/releases) once it is published. You can connect without the skill.
+
+[Claude’s connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) · [Claude’s skill guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
+## Plugins
+
+Plugins bundle the same Outeredge workflow skill for Claude Code and Codex. Both catalog and package IDs are `outeredge`.
+
+## Claude Code
+
+In Claude Code:
+
+```text
+/plugin install outeredge --marketplace mercuryintelligence/mercury
+```
+
+On earlier Claude Code versions, add the marketplace with `/plugin marketplace add mercuryintelligence/mercury`, then run `/plugin install outeredge@outeredge`.
+
+Open `/mcp`, select **outeredge**, and authenticate with your approved Outeredge account. The plugin also installs the Outeredge workflow skill. To use MCP without the skill, use the manual connection example below instead of the plugin.
+
+[Claude Code’s marketplace guide](https://code.claude.com/docs/en/plugins/create-marketplace) · [Claude Code’s MCP guide](https://code.claude.com/docs/en/mcp)
+
+## Codex
+
+From a terminal:
+
+```sh
+codex plugin marketplace add mercuryintelligence/mercury
+codex plugin add outeredge@outeredge
+```
+
+The marketplace bundles the Outeredge workflow skill and points Codex at the Outeredge MCP endpoint. Packaged OAuth sign-in has not yet been qualified. For MCP without the plugin, configure a PAT instead: set `OUTEREDGE_PAT` in the Codex process environment and add this to your Codex `config.toml`:
+
+```toml
+[mcp_servers.outeredge]
+url = "https://mcp.outeredge.sh/mcp"
+bearer_token_env_var = "OUTEREDGE_PAT"
+```
+
+Use either the plugin or the manual connection, not both.
+
+[Codex’s MCP guide](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
+
+## ChatGPT
+
+Outeredge’s hosted ChatGPT connection is being verified. Setup in Codex is separate and does not add Outeredge to a normal ChatGPT conversation. Use a client above for now.
+
+[OpenAI’s custom MCP guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+
+## Other MCP clients
+
+Use a client that supports **remote Streamable HTTP** and an `Authorization: Bearer` header. Create a scoped personal access token (PAT) in your Outeredge account and store it in the client’s secrets store or a supported environment variable. Do not put the token in a committed config file.
+
+Example `.mcp.json` for clients using this format:
+
+```json
+{
+  "mcpServers": {
+    "outeredge": {
+      "type": "http",
+      "url": "https://mcp.outeredge.sh/mcp",
+      "headers": {
+        "Authorization": "Bearer ${OUTEREDGE_PAT}"
+      }
+    }
+  }
+}
+```
+
+The filename, transport key, and variable syntax vary. See the [config examples in the demo repository](https://github.com/mercuryintelligence/mercury/tree/main/examples/mcp) and your client’s docs. OAuth is not interchangeable across clients: use it only where a client is registered and tested.
+
+## Check the connection
+
+If you have Market Data access, ask your client to use Outeredge to fetch three completed hourly candles for an active ZN futures contract, with the contract code and timestamps in UTC. Check that the client used an Outeredge tool. If the server connects but the tool is missing, check that the signed-in account or token has the required access.
+
+[Troubleshooting](https://docs.outeredge.sh/docs/platform-troubleshooting)
