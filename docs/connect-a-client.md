@@ -37,7 +37,7 @@ codex plugin marketplace add mercuryintelligence/mercury
 codex plugin add outeredge@outeredge
 ```
 
-The marketplace bundles the Outeredge workflow skill and points Codex at the Outeredge MCP endpoint. Packaged OAuth sign-in has not yet been qualified. For MCP without the plugin, configure a PAT instead: set `OUTEREDGE_PAT` in the Codex process environment and add this to your Codex `config.toml`:
+The marketplace bundles the Outeredge workflow skill and points Codex at the Outeredge MCP endpoint. Packaged OAuth sign-in has not yet been qualified. For MCP without the plugin, [create a PAT](#create-an-api-key) instead: set `OUTEREDGE_PAT` in the Codex process environment and add this to your Codex `config.toml`:
 
 ```toml
 [mcp_servers.outeredge]
@@ -57,7 +57,13 @@ Outeredge’s hosted ChatGPT connection is being verified. Setup in Codex is sep
 
 ## Other MCP clients
 
-Use a client that supports **remote Streamable HTTP** and an `Authorization: Bearer` header. Create a scoped personal access token (PAT) in your Outeredge account and store it in the client’s secrets store or a supported environment variable. Do not put the token in a committed config file.
+Use a client that supports **remote Streamable HTTP** and an `Authorization: Bearer` header.
+
+### Create an API key
+
+1. Open [API keys in your Outeredge account](https://accounts.outeredge.sh/account/api-keys). In **Products and API keys**, open **API keys** and select **Create key**.
+2. Select only the products this client needs and choose an expiry. A key cannot grant access beyond your account’s entitlements.
+3. Copy the personal access token (PAT) when it appears; it is shown only once. Store it in the client’s secret store or a supported environment variable. Never commit it to a config file.
 
 Example `.mcp.json` for clients using this format:
 
