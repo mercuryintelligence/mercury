@@ -39,12 +39,12 @@ codex plugin marketplace add mercuryintelligence/mercury
 codex plugin add outeredge@outeredge
 ```
 
-The marketplace bundles the Outeredge workflow skill and points Codex at the Outeredge MCP endpoint. Packaged OAuth sign-in has not yet been qualified. For MCP without the plugin, [create a PAT](#create-an-api-key) instead: set `OUTEREDGE_PAT` in the Codex process environment and add this to your Codex `config.toml`:
+The marketplace bundles the Outeredge workflow skill and points Codex at the Outeredge MCP endpoint. Packaged OAuth sign-in has not yet been qualified. For MCP without the plugin, [create a PAT](#create-an-api-key) instead: set `OUTEREDGE_MCP_TOKEN` in the Codex process environment and add this to your Codex `config.toml`:
 
 ```toml
 [mcp_servers.outeredge]
 url = "https://mcp.outeredge.sh/mcp"
-bearer_token_env_var = "OUTEREDGE_PAT"
+bearer_token_env_var = "OUTEREDGE_MCP_TOKEN"
 ```
 
 Use either the plugin or the manual connection, not both.
@@ -76,7 +76,7 @@ Example `.mcp.json` for clients using this format:
       "type": "http",
       "url": "https://mcp.outeredge.sh/mcp",
       "headers": {
-        "Authorization": "Bearer ${OUTEREDGE_PAT}"
+        "Authorization": "Bearer ${OUTEREDGE_MCP_TOKEN}"
       }
     }
   }

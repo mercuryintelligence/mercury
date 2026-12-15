@@ -43,7 +43,7 @@ For a supported OAuth connection, your client opens the Outeredge sign-in in the
 ### Fixes
 
 - Claude Code: run `/mcp`, select the Outeredge server, and choose **Authenticate** (or **Re-authenticate**).
-- Codex: check that `codex mcp list` shows `outeredge`. For the documented PAT setup, make sure `OUTEREDGE_PAT` is available to the Codex process and the token has not expired or been revoked. Packaged OAuth is not yet qualified.
+- Codex: check that `codex mcp list` shows `outeredge`. For the documented PAT setup, make sure `OUTEREDGE_MCP_TOKEN` is available to the Codex process and the token has not expired or been revoked. Packaged OAuth is not yet qualified.
 - Claude Code: if sign-in never returns to the terminal, close other apps that might hold local ports (for example a second sign-in in progress), then retry.
 - Claude Code: if you added the server by hand and sign-in keeps failing, remove it and install the Outeredge plugin instead (`/plugin install outeredge@outeredge`).
 - Claude Desktop: open **Settings → Connectors**, disconnect Outeredge, and connect again.
