@@ -76,7 +76,7 @@ Each Outeredge repository versions independently. This repo does NOT mirror
 the version of darth-feedor or any other upstream repo. A release here
 that surfaces upstream work carries **this repo's own next version**.
 
-- Current published version: read `plugins/outeredge/.claude-plugin/plugin.json`.
+- Version in this checkout: read `plugins/outeredge/.claude-plugin/plugin.json`.
 - Patch bump (default): bug fixes, doc updates, plugin fixes.
 - Minor bump: new user-visible capability or a notable platform step.
 - Major bump: breaking install/usage change.

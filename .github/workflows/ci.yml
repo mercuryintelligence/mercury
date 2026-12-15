@@ -89,12 +89,13 @@ jobs:
           if (codexMarket.plugins[0].source?.path !== `./${root}`) fail('codex marketplace source path');
           if (claudePlugin.version !== codexPlugin.version) fail('claude and codex plugin versions differ');
 
-          // One OAuth server. No headers means no API key can creep back in.
+          // One canonical endpoint. Claude provisions OAuth; Codex portable metadata is URL-only.
+          // Neither package embeds auth headers.
           for (const [label, servers] of [['claude', claudeMcp], ['codex', codexMcp]]) {
             const names = Object.keys(servers || {});
             if (names.length !== 1 || names[0] !== 'outeredge') fail(`${label} must declare exactly one server "outeredge"`);
             const s = servers.outeredge;
-            if (s.headers) fail(`${label} server must use OAuth, not headers`);
+            if (s.headers) fail(`${label} server must not embed headers`);
             if (new URL(s.url).href !== 'https://mcp.outeredge.sh/mcp') fail(`${label} server url ${s.url}`);
           }
           if (claudeMcp.outeredge.type !== 'http' || !claudeMcp.outeredge.oauth?.clientId) fail('claude server needs type http and oauth.clientId');
