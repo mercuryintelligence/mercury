@@ -74,7 +74,7 @@ Start a Outeredge session by invoking the skill as a slash command. The slash co
 
 ### Before you begin
 
-- Outeredge MCP servers are installed and visible in your Claude client.
+- Outeredge is connected and its tools are visible in your client.
 - You have signed in to Outeredge from your client.
 - The `outeredge` skill is installed.
 
@@ -84,7 +84,7 @@ Start a Outeredge session by invoking the skill as a slash command. The slash co
 /outeredge
 ```
 
-Claude should orient to the Outeredge workflow router and ask what you want to do next.
+Your agent can use the Outeredge workflow skill to choose the next step.
 
 You can also invoke the skill and task together:
 
