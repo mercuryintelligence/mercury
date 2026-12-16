@@ -66,11 +66,11 @@ Connect using the guide below, then try the first-session examples.
 
 ## Install
 
-Follow [Connect a client](connect-a-client.md) for your client. The skill is optional for connecting.
+Follow [Connect a client](connect-a-client.md) for your client. The same guide is published in the [Outeredge docs](https://docs.outeredge.sh/docs/platform-clients). The workflow skill is optional.
 
 ## Run your first session
 
-Start a Outeredge session by invoking the skill as a slash command. The slash command matters: write `/outeredge`, not a natural-language request to load the skill.
+Start an Outeredge session by invoking the skill as a slash command. The slash command matters: write `/outeredge`, not a natural-language request to load the skill.
 
 ### Before you begin
 

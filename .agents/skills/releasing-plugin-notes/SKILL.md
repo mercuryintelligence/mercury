@@ -7,7 +7,7 @@ description: >
   releasing skill. TRIGGER when the user says to release, cut a
   release, publish a version, announce an update, or points at an upstream
   Outeredge change set (for example a darth-feedor release) and asks to turn it
-  into a Outeredge Platform release. The skill fixes how the body is rendered,
+  into an Outeredge Platform release. The skill fixes how the body is rendered,
   the no-closed-source disclosure rules, and the independent versioning rule.
   It does NOT decide what to release — the user points at the source material.
 ---

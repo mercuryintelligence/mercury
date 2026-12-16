@@ -107,7 +107,9 @@ jobs:
           console.log(`validated plugin outeredge ${claudePlugin.version}`);
           NODE
       - name: README connection guide matches source
-        run: python3 scripts/sync-connection-guide.py --check
+        run: |
+          python3 scripts/sync-connection-guide.test.py
+          python3 scripts/sync-connection-guide.py --check
       - name: Packaged skill matches source
         run: |
           cp skills/outeredge.zip /tmp/committed.skill

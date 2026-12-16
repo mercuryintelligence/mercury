@@ -15,6 +15,7 @@ These docs are intentionally compact: fewer pages, more substance per page. Star
 
 | Page | Use it for |
 |---|---|
+| [Connect a client](connect-a-client.md) | Install or configure Outeredge for your client, and set up authentication. |
 | [[quickstart|Quickstart]] | What Outeredge is, how to install it, and how to invoke `/outeredge`. |
 | [[workflows|Workflows]] | Morning brief, market scan, instrument deep dive, rates/STIR, liquidity, newsletter research. |
 | [[tool-reference|Tool reference]] | All MCP tools grouped by service, with source-backed descriptions, parameters, defaults, and guardrails. |

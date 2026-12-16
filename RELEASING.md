@@ -24,7 +24,9 @@ Evidenced in `.github/workflows/ci.yml`: the packaged skill `skills/outeredge.zi
 
 ## Docs bundle
 
-None. This repo produces no docs bundle; the reader note is authored in platform as a corpus note.
+This repository does not publish a docs bundle. The reader release note is authored in Platform as a corpus note.
+
+The client guide is a separate document: [Connect a client](docs/connect-a-client.md) is listed in the [repository docs map](docs/README.md), mirrored into the README by `scripts/sync-connection-guide.py`, and published by Platform at [Connect a client](https://docs.outeredge.sh/docs/platform-clients). Platform supplies the route, title, and navigation from its own bundle manifest. Keep the canonical guide as plain Markdown without frontmatter so both consumers can use the same bytes. Once a guide change lands here, update the Platform source pin to the commit on this repository's `main` before publishing. The repository docs use a relative Markdown link for this guide so it also opens on GitHub.
 
 ## Deploy boundary
 

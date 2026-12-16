@@ -31,7 +31,7 @@ Use this guide when you know the market question but not the exact tool chain. E
 
 Use this workflow to prepare the trading day across calendar risk, market regime, price action, liquidity, and live tape.
 
-A Outeredge morning brief should read like a desk handoff: what matters today, what markets are already doing, which data releases can change the path, and whether liquidity or narrative context is reinforcing the move.
+An Outeredge morning brief should read like a desk handoff: what matters today, what markets are already doing, which data releases can change the path, and whether liquidity or narrative context is reinforcing the move.
 
 ### When to use this workflow
 
