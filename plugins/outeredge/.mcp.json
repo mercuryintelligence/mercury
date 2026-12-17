@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "mercury": {
+    "outeredge": {
       "type": "http",
-      "url": "https://mcp.mercuryintelligence.net/mcp",
+      "url": "https://mcp.outeredge.sh/mcp",
       "oauth": {
         "clientId": "9d04ff0c-87ca-42e2-b269-c037f5046770",
         "callbackPort": 8766,

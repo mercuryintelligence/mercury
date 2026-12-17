@@ -1,14 +1,14 @@
 {
-  "name": "mercury",
+  "name": "outeredge",
   "interface": {
-    "displayName": "Mercury Intelligence"
+    "displayName": "Outeredge"
   },
   "plugins": [
     {
-      "name": "mercury",
+      "name": "outeredge",
       "source": {
         "source": "local",
-        "path": "./plugins/mercury"
+        "path": "./plugins/outeredge"
       },
       "policy": {
         "installation": "AVAILABLE",

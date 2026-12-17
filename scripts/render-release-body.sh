@@ -20,7 +20,7 @@ if [ "$mode" = title ]; then
 fi
 
 # Prose = everything after the closing frontmatter fence; note-relative docs routes become public URLs.
-prose=$(awk 'c>=2{print} /^---$/ && c<2{c++}' "$note" | sed 's#](/docs/#](https://docs.mercuryintelligence.net/docs/#g')
+prose=$(awk 'c>=2{print} /^---$/ && c<2{c++}' "$note" | sed 's#](/docs/#](https://docs.outeredge.sh/docs/#g')
 [ -n "${prose//[[:space:]]/}" ] || { echo "$note: empty note body" >&2; exit 1; }
 
 cat <<BODY
@@ -29,19 +29,12 @@ ${prose}
 
 ## How to get it
 
-**Claude Code**, first install: \`/plugin marketplace add mercuryintelligence/mercury\` then \`/plugin install mercury@mercury\`.
-Already installed, update: \`claude plugin marketplace update mercury\` then \`claude plugin update mercury@mercury\`.
+See [Connect a client](https://docs.outeredge.sh/docs/platform-clients) for installation and sign-in.
 
-**Codex**: \`codex plugin marketplace add mercuryintelligence/mercury\`, \`codex plugin add mercury@mercury\`, then \`codex mcp login mercury\`.
-
-**Claude Desktop and claude.ai**: add a custom connector with the Mercury address; the skill for these clients is coming.
-
-If you set up the older four separate Mercury servers earlier, remove them; the single \`mercury\` server replaces them.
+The optional workflow skill archive is attached to this release.
 
 ## Links
 
-- [Plugins](https://docs.mercuryintelligence.net/docs/platform-plugins)
-- [Clients](https://docs.mercuryintelligence.net/docs/platform-clients)
-- [Skills](https://docs.mercuryintelligence.net/docs/platform-skills)
-- Website: https://mercuryintelligence.net
+- [Outeredge docs](https://docs.outeredge.sh)
+- [Outeredge website](https://outeredge.sh)
 BODY

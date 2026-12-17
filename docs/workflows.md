@@ -1,13 +1,13 @@
 ---
-title: Mercury Workflows
+title: Outeredge Workflows
 description: Task-oriented workflows for market scans, deep dives, rates, liquidity, and newsletter research.
 nav_order: 3
 publish: true
 ---
 
-# Mercury Workflows
+# Outeredge Workflows
 
-Use this guide when you know the market question but not the exact tool chain. Each workflow starts from `/using-mercury` and then selects the right MCP layers.
+Use this guide when you know the market question but not the exact tool chain. Each workflow starts from `/outeredge` and then selects the right MCP layers.
 
 ## Workflow index
 
@@ -15,23 +15,23 @@ Use this guide when you know the market question but not the exact tool chain. E
 
 |---|---|---|
 
-| Morning brief | Daily setup across calendar, regime, markets, liquidity, tape. | `/using-mercury morning brief` |
+| Morning brief | Daily setup across calendar, regime, markets, liquidity, tape. | `/outeredge morning brief` |
 
-| Market scan | Finding what is moving and what to inspect next. | `/using-mercury market scan` |
+| Market scan | Finding what is moving and what to inspect next. | `/outeredge market scan` |
 
-| Instrument deep dive | Single-contract price, AMT, vol, options, catalysts. | `/using-mercury deep dive ZN` |
+| Instrument deep dive | Single-contract price, AMT, vol, options, catalysts. | `/outeredge deep dive ZN` |
 
-| Rates and STIR | Treasury curve, SOFR/STIR, Fed-sensitive spreads. | `/using-mercury rates and STIR` |
+| Rates and STIR | Treasury curve, SOFR/STIR, Fed-sensitive spreads. | `/outeredge rates and STIR` |
 
-| Liquidity and public finance | LCI, fiscal/Fed/plumbing drivers. | `/using-mercury liquidity` |
+| Liquidity and public finance | LCI, fiscal/Fed/plumbing drivers. | `/outeredge liquidity` |
 
-| Newsletter and research | Squawks, article stubs, graph search, synthesis. | `/using-mercury newsletters on Treasury refunding` |
+| Newsletter and research | Squawks, article stubs, graph search, synthesis. | `/outeredge newsletters on Treasury refunding` |
 
 ## Morning brief
 
 Use this workflow to prepare the trading day across calendar risk, market regime, price action, liquidity, and live tape.
 
-A Mercury morning brief should read like a desk handoff: what matters today, what markets are already doing, which data releases can change the path, and whether liquidity or narrative context is reinforcing the move.
+An Outeredge morning brief should read like a desk handoff: what matters today, what markets are already doing, which data releases can change the path, and whether liquidity or narrative context is reinforcing the move.
 
 ### When to use this workflow
 
@@ -39,7 +39,7 @@ Use it before the cash session, before a major macro event, or whenever a user a
 
 ### Before you begin
 
-- Invoke the skill with `/using-mercury`.
+- Invoke the skill with `/outeredge`.
 - Treat yesterday’s tool outputs as stale.
 - Use `toon` output unless the user explicitly asks for raw JSON.
 
@@ -56,7 +56,7 @@ Use it before the cash session, before a major macro event, or whenever a user a
 ### Example prompt
 
 ```text
-/using-mercury morning brief
+/outeredge morning brief
 ```
 
 ### What good output looks like
@@ -96,7 +96,7 @@ Use it when the user asks “what’s moving?”, “give me a quick scan”, �
 
 ### Before you begin
 
-- Invoke `/using-mercury`.
+- Invoke `/outeredge`.
 - Start broad before drilling into a complex.
 - Avoid over-calling detailed tools until the scan identifies the active area.
 
@@ -115,7 +115,7 @@ Use it when the user asks “what’s moving?”, “give me a quick scan”, �
 ### Example prompt
 
 ```text
-/using-mercury market scan
+/outeredge market scan
 ```
 
 ### What good output looks like
@@ -152,7 +152,7 @@ Use it when the user asks for one instrument: `ZN`, `ES`, `NQ`, `CL`, `GC`, `6E`
 
 ### Before you begin
 
-- Invoke `/using-mercury`.
+- Invoke `/outeredge`.
 - Normalize the symbol if needed (`ZN` → `ZN=F` where the tool expects it).
 - Use fractional price format for Treasury futures if the user wants desk-style rates pricing.
 
@@ -169,7 +169,7 @@ Use it when the user asks for one instrument: `ZN`, `ES`, `NQ`, `CL`, `GC`, `6E`
 ### Example prompt
 
 ```text
-/using-mercury deep dive ZN
+/outeredge deep dive ZN
 ```
 
 ### What good output looks like
@@ -208,7 +208,7 @@ Use it for questions about ZT/ZF/ZN/TN/ZB/UB, curve steepening/flattening, SOFR 
 
 ### Before you begin
 
-- Invoke `/using-mercury`.
+- Invoke `/outeredge`.
 - Use fractional price format for Treasury futures unless decimal output is specifically needed.
 - Separate futures-price moves from yield-curve interpretation.
 
@@ -224,7 +224,7 @@ Use it for questions about ZT/ZF/ZN/TN/ZB/UB, curve steepening/flattening, SOFR 
 ### Example prompt
 
 ```text
-/using-mercury rates and STIR
+/outeredge rates and STIR
 ```
 
 ### What good output looks like
@@ -254,7 +254,7 @@ The curve read is belly-led bull flattening: ZN/TN are leading while the front e
 
 Use this workflow when the question is about liquidity, fiscal impulse, Treasury cash, Fed balance-sheet plumbing, repo/RRP, dealers, settlement fails, TIC, or public debt.
 
-Mercury’s PubFinance layer is designed to prevent vague “liquidity is good/bad” claims. It forces the answer into pillars: fiscal, monetary, and plumbing.
+Outeredge’s PubFinance layer is designed to prevent vague “liquidity is good/bad” claims. It forces the answer into pillars: fiscal, monetary, and plumbing.
 
 ### When to use this workflow
 
@@ -262,7 +262,7 @@ Use it when the user asks about liquidity conditions, LCI, Treasury General Acco
 
 ### Before you begin
 
-- Invoke `/using-mercury`.
+- Invoke `/outeredge`.
 - Start with the aggregate LCI before drilling into components.
 - Check data freshness if the conclusion depends on very recent public data.
 
@@ -279,7 +279,7 @@ Use it when the user asks about liquidity conditions, LCI, Treasury General Acco
 ### Example prompt
 
 ```text
-/using-mercury liquidity
+/outeredge liquidity
 ```
 
 ### What good output looks like
@@ -303,7 +303,7 @@ Liquidity is neutral-to-supportive, but the support is fiscal rather than plumbi
 
 Use this workflow to move from live squawks to newsletter/article discovery, graph expansion, progressive search, and synthesis.
 
-This is one of Mercury’s strongest differentiators. It lets Claude combine current tape with a curated article/newsletter archive without opening everything in full detail. The correct pattern is staged retrieval: discover lightweight stubs, enrich selected IDs, then expand by graph or progressive search only when the user wants thematic depth.
+Your agent can combine current tape with a curated article/newsletter archive without opening everything in full detail. The correct pattern is staged retrieval: discover lightweight stubs, enrich selected IDs, then expand by graph or progressive search only when the user wants thematic depth.
 
 ### When to use this workflow
 
@@ -311,7 +311,7 @@ Use it when the user asks what newsletters, research notes, or market commentary
 
 ### Before you begin
 
-- Invoke `/using-mercury`.
+- Invoke `/outeredge`.
 - Distinguish **live squawks** from **article archives**.
 - Remember that `list_articles(query=...)` and `search_article_bullets(...)` can return relevance-ranked older items. Dates matter.
 - Do not call full article detail for many articles. Enrich selected IDs first.
@@ -331,7 +331,7 @@ Use it when the user asks what newsletters, research notes, or market commentary
 ### Example prompt
 
 ```text
-/using-mercury what are newsletters saying about Treasury refunding?
+/outeredge what are newsletters saying about Treasury refunding?
 ```
 
 ### What good output looks like

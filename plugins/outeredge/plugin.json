@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "outeredge",
+  "version": "3.0.0",
+  "description": "Outeredge market intelligence: the Outeredge MCP endpoint and the Outeredge skill",
+  "author": {
+    "name": "Outeredge",
+    "url": "https://outeredge.sh"
+  },
+  "homepage": "https://outeredge.sh",
+  "repository": "https://github.com/mercuryintelligence/mercury",
+  "license": "MIT",
+  "keywords": [
+    "markets",
+    "finance",
+    "trading",
+    "mcp"
+  ]
+}

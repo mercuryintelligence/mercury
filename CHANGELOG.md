@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [3.0.0]
+
+- Introduce the `outeredge` marketplace, plugin, MCP server, and shared workflow skill for Claude Code and Codex.
+- Add a shared connection guide and remote MCP configuration examples for other clients.
+- Package the workflow skill as a reproducible ZIP for the operator-cut GitHub Release.
+
 ## [Unreleased]
 
 ### Added
