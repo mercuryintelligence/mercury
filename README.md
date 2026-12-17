@@ -6,7 +6,13 @@ Add Outeredge to your client at `https://mcp.outeredge.sh/mcp`. Your Outeredge a
 
 ## Claude
 
-For Claude Desktop, claude.ai, and Cowork, open **Customize → Connectors → + → Add custom connector**. Name it **Outeredge**, enter the MCP URL above, and connect with your approved Outeredge account if your workspace has a configured Outeredge OAuth client. Hosted Claude is pending an end-to-end Outeredge check. A managed Claude workspace may require an administrator to add the connector first. Use the remote connector, not Claude Desktop’s local MCP config file.
+For Claude Desktop, claude.ai, and Cowork, add a remote connector rather than editing Claude Desktop’s local MCP config file:
+
+1. Open **Customize → Connectors → Add → Custom → Web** and enter `https://mcp.outeredge.sh/mcp`. Name the connector **Outeredge**.
+2. Under **Sign-in method**, select **API key**, even if Claude detects OAuth. [Create a scoped Outeredge API key](#create-an-api-key).
+3. Under **Send as**, select **Authorization: Bearer** and paste the key without the `Bearer` prefix. Click **Add**, then enable Outeredge under **Connectors** in your conversation.
+
+A managed Claude workspace may require an administrator to add the connector first. The API key path does not require an OAuth client ID or secret. Hosted Claude OAuth is not a self-serve setup: the redirect URL alone does not register or authorize an OAuth client.
 
 For an optional workflow skill, upload the Outeredge skill ZIP from [GitHub Releases](https://github.com/mercuryintelligence/mercury/releases) once it is published. You can connect without the skill.
 
