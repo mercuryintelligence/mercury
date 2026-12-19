@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "outeredge": {
+      "url": "https://mcp.outeredge.sh/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:OUTEREDGE_MCP_TOKEN}"
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+[mcp_servers.outeredge]
+url = "https://mcp.outeredge.sh/mcp"
+headers = { Authorization = "Bearer ${OUTEREDGE_MCP_TOKEN}" }

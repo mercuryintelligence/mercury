@@ -2,7 +2,7 @@
 
 Outeredge connects your agents to market data, economic calendars, public finance data, and news and newsletter research through MCP. Connect to `https://mcp.outeredge.sh/mcp` with an approved Outeredge account or a scoped API key.
 
-**Choose your client:** [ChatGPT](#chatgpt) · [Claude](#claude) · [Claude Code](#claude-code) · [Codex](#codex) · [Other MCP clients](#other-mcp-clients)
+**Choose your client:** [ChatGPT](#chatgpt) · [Claude](#claude) · [Claude Code](#claude-code) · [Codex](#codex) · [Hermes Agent](#hermes-agent) · [Grok Build](#grok-build) · [Other MCP clients](#other-mcp-clients)
 
 ## ChatGPT
 
@@ -56,6 +56,27 @@ bearer_token_env_var = "OUTEREDGE_MCP_TOKEN"
 ```
 
 Use either the plugin or a standalone connection, not both. [Codex’s MCP guide](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
+
+## Hermes Agent
+
+Create a [scoped API key](#create-an-api-key), then run:
+
+```sh
+hermes mcp add outeredge --url https://mcp.outeredge.sh/mcp
+```
+
+When prompted for authentication, choose bearer-token authentication and paste the key. Hermes stores the token separately from its YAML configuration. Start a new chat or run `/reload mcp`, then [check the connection](#check-the-connection).
+
+Hermes also supports browser OAuth and automatic refresh. Outeredge verified dynamic registration, consent and refresh in isolation; production OAuth is not yet a supported setup. [Hermes MCP guide](https://hermesagent.com/docs/user-guide/features/mcp)
+
+## Grok Build
+
+Grok Build supports remote Streamable HTTP. For a manual API-key setup, create a [scoped API key](#create-an-api-key) and provide it to the Grok process as `OUTEREDGE_MCP_TOKEN`:
+
+- **Terminal UI:** use the [TOML example](https://github.com/mercuryintelligence/mercury/blob/main/examples/mcp/grok-build.toml) in `~/.grok/config.toml`, then check `/mcps`.
+- **Agents Window:** use the [JSON example](https://github.com/mercuryintelligence/mercury/blob/main/examples/mcp/grok-build.json) in the MCP configuration available under **Customize**.
+
+These templates follow the official [Terminal UI](https://docs.grok.com/build/features/mcp-servers) and [Agents Window](https://docs.grok.com/build/agents-window/mcp) formats; the Outeredge connection has not yet been tested end to end in Grok Build. [Grok chat custom connectors](https://docs.grok.com/grok/connectors) are separate and have not yet been qualified for Outeredge.
 
 ## Other MCP clients
 
