@@ -24,17 +24,17 @@ A managed workspace may require an administrator to add the connector first. The
 
 ## Plugins
 
-The Claude Code and Codex plugins bundle the connection configuration with a **provisional workflow skill**. The skill is optional when using standalone MCP; it is still being developed and does not grant data access. For a client that accepts skill uploads, such as Claude, [download the current preview ZIP](https://github.com/mercuryintelligence/mercury/raw/refs/heads/main/skills/outeredge.zip) and [upload it as a skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude). Connect to MCP separately.
+The Claude Code and Codex plugins bundle the connection configuration with a **provisional workflow skill**. The skill is optional when using standalone MCP; it is still being developed and does not grant data access. For a client that accepts skill uploads, such as Claude, [download the current preview ZIP](https://github.com/mercuryintelligence/outeredge/raw/refs/heads/main/skills/outeredge.zip) and [upload it as a skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude). Connect to MCP separately.
 
 ### Claude Code
 
 In Claude Code:
 
 ```text
-/plugin install outeredge --marketplace mercuryintelligence/mercury
+/plugin install outeredge --marketplace mercuryintelligence/outeredge
 ```
 
-On earlier versions, run `/plugin marketplace add mercuryintelligence/mercury`, then `/plugin install outeredge@outeredge`. Open `/mcp`, select **outeredge**, and authenticate if your Outeredge OAuth client is configured. For MCP without the skill, use the [standalone setup](#other-mcp-clients) instead.
+On earlier versions, run `/plugin marketplace add mercuryintelligence/outeredge`, then `/plugin install outeredge@outeredge`. Open `/mcp`, select **outeredge**, and authenticate if your Outeredge OAuth client is configured. For MCP without the skill, use the [standalone setup](#other-mcp-clients) instead.
 
 [Claude Code’s marketplace guide](https://code.claude.com/docs/en/plugins/create-marketplace) · [Claude Code’s MCP guide](https://code.claude.com/docs/en/mcp)
 
@@ -43,7 +43,7 @@ On earlier versions, run `/plugin marketplace add mercuryintelligence/mercury`, 
 To install the marketplace plugin and provisional skill:
 
 ```sh
-codex plugin marketplace add mercuryintelligence/mercury
+codex plugin marketplace add mercuryintelligence/outeredge
 codex plugin add outeredge@outeredge
 ```
 
@@ -73,14 +73,14 @@ Hermes also supports browser OAuth and automatic refresh. Outeredge verified dyn
 
 Grok Build supports remote Streamable HTTP. For a manual API-key setup, create a [scoped API key](#create-an-api-key) and provide it to the Grok process as `OUTEREDGE_MCP_TOKEN`:
 
-- **Terminal UI:** use the [TOML example](https://github.com/mercuryintelligence/mercury/blob/main/examples/mcp/grok-build.toml) in `~/.grok/config.toml`, then check `/mcps`.
-- **Agents Window:** use the [JSON example](https://github.com/mercuryintelligence/mercury/blob/main/examples/mcp/grok-build.json) in the MCP configuration available under **Customize**.
+- **Terminal UI:** use the [TOML example](https://github.com/mercuryintelligence/outeredge/blob/main/examples/mcp/grok-build.toml) in `~/.grok/config.toml`, then check `/mcps`.
+- **Agents Window:** use the [JSON example](https://github.com/mercuryintelligence/outeredge/blob/main/examples/mcp/grok-build.json) in the MCP configuration available under **Customize**.
 
 These templates follow the official [Terminal UI](https://docs.grok.com/build/features/mcp-servers) and [Agents Window](https://docs.grok.com/build/agents-window/mcp) formats; the Outeredge connection has not yet been tested end to end in Grok Build. [Grok chat custom connectors](https://docs.grok.com/grok/connectors) are separate and have not yet been qualified for Outeredge.
 
 ## Other MCP clients
 
-Use **remote Streamable HTTP** with an **Authorization: Bearer** header. Start from the snippet below or the [client-specific config examples](https://github.com/mercuryintelligence/mercury/tree/main/examples/mcp). Client support for remote MCP does not imply support for the same OAuth flow.
+Use **remote Streamable HTTP** with an **Authorization: Bearer** header. Start from the snippet below or the [client-specific config examples](https://github.com/mercuryintelligence/outeredge/tree/main/examples/mcp). Client support for remote MCP does not imply support for the same OAuth flow.
 
 ### Create an API key
 
